@@ -1,0 +1,912 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Estructura Completa de HTML </title>
+    <style>
+        :root {
+            --primary: #3498db;
+            --secondary: #2c3e50;
+            --accent: #e74c3c;
+            --light: #ecf0f1;
+            --dark: #2c3e50;
+            --success: #2ecc71;
+            --warning: #f39c12;
+            --info: #1abc9c;
+        }
+        
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f7fa;
+            color: #333;
+            line-height: 1.6;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+        }
+        
+        header {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 40px;
+            text-align: center;
+        }
+        
+        h1 {
+            font-size: 2.8rem;
+            margin-bottom: 15px;
+        }
+        
+        .subtitle {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+        
+        .content {
+            padding: 30px;
+            display: grid;
+            grid-template-columns: 1fr 3fr;
+            gap: 30px;
+        }
+        
+        .sidebar {
+            background: var(--light);
+            border-radius: 10px;
+            padding: 20px;
+            height: fit-content;
+            position: sticky;
+            top: 20px;
+        }
+        
+        .sidebar h2 {
+            color: var(--secondary);
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--primary);
+        }
+        
+        .sidebar ul {
+            list-style-type: none;
+        }
+        
+        .sidebar li {
+            margin-bottom: 10px;
+        }
+        
+        .sidebar a {
+            color: var(--secondary);
+            text-decoration: none;
+            display: block;
+            padding: 8px;
+            border-radius: 5px;
+            transition: background 0.3s;
+        }
+        
+        .sidebar a:hover {
+            background: rgba(52, 152, 219, 0.1);
+        }
+        
+        .main-content {
+            display: flex;
+            flex-direction: column;
+            gap: 40px;
+        }
+        
+        section {
+            padding: 25px;
+            border-radius: 10px;
+            background: var(--light);
+        }
+        
+        h2 {
+            color: var(--secondary);
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--primary);
+        }
+        
+        h3 {
+            color: var(--secondary);
+            margin: 15px 0;
+        }
+        
+        p {
+            margin-bottom: 15px;
+        }
+        
+        .element-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+        
+        .element-card {
+            background: white;
+            border-radius: 8px;
+            padding: 20px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s;
+        }
+        
+        .element-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .element-card h4 {
+            color: var(--primary);
+            margin-bottom: 10px;
+            font-size: 1.2rem;
+        }
+        
+        .element-card p {
+            color: #555;
+            font-size: 0.95rem;
+        }
+        
+        .code {
+            background: #2c3e50;
+            color: white;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 15px 0;
+            overflow-x: auto;
+            font-family: monospace;
+        }
+        
+        .demo {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+            border: 1px solid #ddd;
+        }
+        
+        footer {
+            text-align: center;
+            padding: 20px;
+            background: var(--secondary);
+            color: white;
+        }
+        
+        @media (max-width: 1024px) {
+            .content {
+                grid-template-columns: 1fr;
+            }
+            
+            .sidebar {
+                position: static;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .element-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        .category-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+        
+        .category-icon {
+            width: 40px;
+            height: 40px;
+            background: var(--primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Estructura de HTML</h1>
+            <p class="subtitle">Elementos HTML organizados por categorías</p>
+        </header>
+        
+        <div class="content">
+            <div class="sidebar">
+                <h2>Categorías</h2>
+                <ul>
+                    <li><a href="#raiz">Raíz Principal</a></li>
+                    <li><a href="#metadata">Metadatos</a></li>
+                    <li><a href="#seccionamiento">Seccionamiento</a></li>
+                    <li><a href="#texto">Contenido de Texto</a></li>
+                    <li><a href="#semantica">Semántica de Texto</a></li>
+                    <li><a href="#multimedia">Imagen y Multimedia</a></li>
+                    <li><a href="#embed">Contenido Incrustado</a></li>
+                    <li><a href="#svg-math">SVG y MathML</a></li>
+                    <li><a href="#scripting">Scripting</a></li>
+                    <li><a href="#ediciones">Ediciones Demarcadas</a></li>
+                    <li><a href="#tablas">Tablas</a></li>
+                    <li><a href="#formularios">Formularios</a></li>
+                    <li><a href="#interactivos">Elementos Interactivos</a></li>
+                    <li><a href="#web-components">Componentes Web</a></li>
+                    <li><a href="#obsoletos">Elementos Obsoletos</a></li>
+                </ul>
+            </div>
+            
+            <div class="main-content">
+                <section id="raiz">
+                    <div class="category-header">
+                        <div class="category-icon">R</div>
+                        <h2>Raíz Principal</h2>
+                    </div>
+                    <p>El elemento raíz es el contenedor principal que engloba todo el contenido HTML.</p>
+                    
+                    <div class="element-grid">
+                        <div class="element-card">
+                            <h4>&lt;html&gt;</h4>
+                            <p>Representa la raíz de un documento HTML. El resto de elementos descienden de este elemento.</p>
+                            <div class="code">&lt;html lang="es"&gt;&lt;/html&gt;</div>
+                        </div>
+                    </div>
+                </section>
+                
+                <section id="metadata">
+                    <div class="category-header">
+                        <div class="category-icon">M</div>
+                        <h2>Metadatos del Documento</h2>
+                    </div>
+                    <p>Contienen información sobre la página, incluyendo estilos, scripts y datos para motores de búsqueda y navegadores.</p>
+                    
+                    <div class="element-grid">
+                        <div class="element-card">
+                            <h4>&lt;head&gt;</h4>
+                            <p>Contiene información general (metadatos) acerca del documento, incluyendo su título y enlaces a scripts y hojas de estilos.</p>
+                            <div class="code">&lt;head&gt;&lt;title&gt;Título&lt;/title&gt;&lt;/head&gt;</div>
+                        </div>
+                        
+                        <div class="element-card">
+                            <h4>&lt;title&gt;</h4>
+                            <p>Define el título del documento que se muestra en la barra de título o pestaña del navegador.</p>
+                            <div class="code">&lt;title&gt;Mi Página Web&lt;/title&gt;</div>
+                        </div>
+                        
+                        <div class="element-card">
+                            <h4>&lt;base&gt;</h4>
+                            <p>Especifica la URL base para todas las URLs relativas en un documento.</p>
+                            <div class="code">&lt;base href="https://example.com/" target="_blank"&gt;</div>
+                        </div>
+                        
+                        <div class="element-card">
+                            <h4>&lt;link&gt;</h4>
+                            <p>Especifica la relación entre el documento actual y un recurso externo, como hojas de estilo.</p>
+                            <div class="code">&lt;link rel="stylesheet" href="styles.css"&gt;</div>
+                        </div>
+                        
+                        <div class="element-card">
+                            <h4>&lt;meta&gt;</h4>
+                            <p>Proporciona metadatos sobre el documento HTML, como la descripción, autor y palabras clave.</p>
+                            <div class="code">&lt;meta charset="UTF-8"&gt;</div>
+                        </div>
+                        
+                        <div class="element-card">
+                            <h4>&lt;style&gt;</h4>
+                            <p>Contiene reglas CSS para aplicar estilos al documento.</p>
+                            <div class="code">&lt;style&gt;body { color: red; }&lt;/style&gt;</div>
+                        </div>
+                    </div>
+                </section>
+                
+                <section id="seccionamiento">
+                    <div class="category-header">
+                        <div class="category-icon">S</div>
+                        <h2>Seccionamiento del Contenido</h2>
+                    </div>
+                    <p>Permiten organizar los contenidos del documento en partes lógicas con significado semántico.</p>
+                    
+                    <div class="element-grid">
+                        <div class="element-card">
+                            <h4>&lt;body&gt;</h4>
+                            <p>Representa el contenido principal de un documento HTML. Solo puede haber un elemento body en un documento.</p>
+                            <div class="code">&lt;body&gt;&lt;p&gt;Contenido&lt;/p&gt;&lt;/body&gt;</div>
+                        </div>
+                        
+                        <div class="element-card">
+                            <h4>&lt;header&gt;</h4>
+                            <p>Representa un grupo de ayudas introductorias o de navegación.</p>
+                            <div class="code">&lt;header&gt;&lt;h1&gt;Título&lt;/h1&gt;&lt;/header&gt;</div>
+                        </div>
+                        
+                        <div class="element-card">
+                            <h4>&lt;nav&gt;</h4>
+                            <p>Representa una sección de una página con enlaces de navegación.</p>
+                            <div class="code">&lt;nav&gt;&lt;a href="#home"&gt;Inicio&lt;/a&gt;&lt;/nav&gt;</div>
+                        </div>
+                        
+                        <div class="element-card">
+                            <h4>&lt;main&gt;</h4>
+                            <p>Representa el contenido principal del documento.</p>
+                            <div class="code">&lt;main&gt;&lt;article&gt;&lt;/article&gt;&lt;/main&gt;</div>
+                        </div>
+                        
+                        <div class="element-card">
+                            <h4>&lt;article&gt;</h4>
+                            <p>Representa una composición auto-contenida en un documento.</p>
+                            <div class="code">&lt;article&gt;&lt;h2&gt;Artículo&lt;/h2&gt;&lt;/article&gt;</div>
+                        </div>
+                        
+                        <div class="element-card">
+                            <h4>&lt;section&gt;</h4>
+                            <p>Representa una sección genérica de un documento.</p>
+                            <div class="code">&lt;section&gt;&lt;h2&gt;Sección&lt;/h2&gt;&lt;/section&gt;</div>
+                        </div>
+                        
+                        <div class="element-card">
+                            <h4>&lt;aside&gt;</h4>
+                            <p>Representa contenido indirectamente relacionado con el contenido principal.</p>
+                            <div class="code">&lt;aside&gt;&lt;p&gt;Contenido relacionado&lt;/p&gt;&lt;/aside&gt;</div>
+                        </div>
+                        
+                        <div class="element-card">
+                            <h4>&lt;footer&gt;</h4>
+                            <p>Representa un pie de página para su sección más cercana.</p>
+                            <div class="code">&lt;footer&gt;&lt;p&gt;Pie de página&lt;/p&gt;&lt;/footer&gt;</div>
+                        </div>
+                        
+                        <div class="element-card">
+                            <h4>&lt;address&gt;</h4>
+                            <p>Proporciona información de contacto.</p>
+                            <div class="code">&lt;address&gt;Contacto: ejemplo@email.com&lt;/address&gt;</div>
+                        </div>
+                        
+                        <div class="element-card">
+                            <h4>&lt;h1&gt;-&lt;h6&gt;</h4>
+                            <p>Elementos de encabezado que implementan seis niveles de importancia.</p>
+                            <div class="code">&lt;h1&gt;Título principal&lt;/h1&gt;</div>
+                        </div>
+                    </div>
+                </section>
+                
+                <section id="texto">
+                    <div class="category-header">
+                        <div class="category-icon">T</div>
+                        <h2>Contenido de Texto</h2>
+                    </div>
+                    <p>Utiliza estos elementos para organizar bloques o secciones de contenido.</p>
+                    
+                    <div class="element-grid">
+                        <div class="element-card">
+                            <h4>&lt;p&gt;</h4>
+                            <p>Representa un párrafo.</p>
+                            <div class="code">&lt;p&gt;Este es un párrafo.&lt;/p&gt;</div>
+                        </div>
+                        
+                        <div class="element-card">
+                            <h4>&lt;blockquote&gt;</h4>
+                            <p>Indica que el texto contenido es una cita extensa.</p>
+                            <div class="code">&lt;blockquote&gt;Cita textual&lt;/blockquote&gt;</div>
+                        </div>
+                        
+                        <div class="element-card">
+                            <h4>&lt;div&gt;</h4>
+                            <p>Contenedor genérico para contenido de flujo.</p>
+                            <div class="code">&lt;div&gt;Contenido agrupado&lt;/div&gt;</div>
+                        </div>
+                        
+                        <div class="element-card">
+                            <h4>&lt;ul&gt;, &lt;ol&gt;, &lt;li&gt;</h4>
+                            <p>Elementos para crear listas no ordenadas, ordenadas y elementos de lista.</p>
+                            <div class="code">&lt;ul&gt;&lt;li&gt;Elemento&lt;/li&gt;&lt;/ul&gt;</div>
+                        </div>
+                        
+                        <div class="element-card">
+                            <h4>&lt;dl&gt;, &lt;dt&gt;, &lt;dd&gt;</h4>
+                            <p>Elementos para listas de definiciones, términos y descripciones.</p>
+                            <div class="code">&lt;dl&gt;&lt;dt&gt;Término&lt;/dt&gt;&lt;dd&gt;Definición&lt;/dd&gt;&lt;/dl&gt;</div>
+                        </div>
+                        
+                        <div class="element-card">
+                            <h4>&lt;figure&gt;, &lt;figcaption&gt;</h4>
+                            <p>Representan contenido independiente con un título o leyenda opcional.</p>
+                            <div class="code">&lt;figure&gt;&lt;img src="imagen.jpg"&gt;&lt;figcaption&gt;Leyenda&lt;/figcaption&gt;&lt;/figure&gt;</div>
+                        </div>
+                        
+                        <div class="element-card">
+                            <h4>&lt;hr&gt;</h4>
+                            <p>Representa un cambio de tema entre párrafos.</p>
+                            <div class="code">&lt;hr&gt;</div>
+                        </div>
+                        
+                        <div class="element-card">
+                            <h4>&lt;pre&gt;</h4>
+                            <p>Representa texto preformateado.</p>
+                            <div class="code">&lt;pre&gt;Texto con formato conservado&lt;/pre&gt;</div>
+                        </div>
+                    </div>
+                </section>
+                
+                <section id="semantica">
+                    <div class="category-header">
+                        <div class="category-icon">E</div>
+                        <h2>Semántica de Texto en Línea</h2>
+                    </div>
+                    <p>Definen el significado, estructura o estilo de una palabra, línea o cualquier pieza de texto.</p>
+                    
+                    <div class="element-grid">
+                        <div class="element-card">
+                            <h4>&lt;a&gt;</h4>
+                            <p>Crea un enlace a otras páginas, archivos o ubicaciones.</p>
+                            <div class="code">&lt;a href="https://ejemplo.com"&gt;Enlace&lt;/a&gt;</div>
+                        </div>
+                        
+                        <div class="element-card">
+                            <h4>&lt;em&gt;</h4>
+                            <p>Marca con énfasis las partes importantes de un texto.</p>
+                            <div class="code">&lt;em&gt;Texto enfatizado&lt;/em&gt;</div>
+                        </div>
+                        
+                        <div class="element-card">
+                            <h4>&lt;strong&gt;</h4>
+                            <p>Indica que el contenido tiene gran importancia.</p>
+                            <div class="code">&lt;strong&gt;Texto importante&lt;/strong&gt;</div>
+                        </div>
+                        
+                        <div class="element-card">
+                            <h4>&lt;code&gt;</h4>
+                            <p>Muestra un fragmento de código.</p>
+                            <div class="code">&lt;code&gt;código de ejemplo&lt;/code&gt;</div>
+                        </div>
+                        
+                        <div class="element-card">
+                            <h4>&lt;abbr&gt;</h4>
+                            <p>Representa una abreviación o acrónimo.</p>
+                            <div class="code">&lt;abbr title="HyperText Markup Language"&gt;HTML&lt;/abbr&gt;</div>
+                        </div>
+                        
+                        <div class="element-card">
+                            <h4>&lt;mark&gt;</h4>
+                            <p>Representa un texto marcado o resaltado.</p>
+                            <div class="code">&lt;mark&gt;Texto resaltado&lt;/mark&gt;</div>
+                        </div>
+                        
+                        <div class="element-card">
+                            <h4>&lt;span&gt;</h4>
+                            <p>Contenedor en línea genérico para frasing content.</p>
+                            <div class="code">&lt;span&gt;Texto en línea&lt;/span&gt;</div>
+                        </div>
+                        
+                        <div class="element-card">
+                            <h4>&lt;br&gt;</h4>
+                            <p>Produce un salto de línea.</p>
+                            <div class="code">Texto&lt;br&gt;con salto de línea</div>
+                        </div>
+                        
+                        <div class="element-card">
+                            <h4>&lt;sub&gt;, &lt;sup&gt;</h4>
+                            <p>Definen subíndices y superíndices.</p>
+                            <div class="code">H&lt;sub&gt;2&lt;/sub&gt;O - E=mc&lt;sup&gt;2&lt;/sup&gt;</div>
+                        </div>
+                        
+                        <div class="element-card">
+                            <h4>&lt;time&gt;</h4>
+                            <p>Representa un periodo específico en el tiempo.</p>
+                            <div class="code">&lt;time datetime="2023-10-15"&gt;15 de octubre&lt;/time&gt;</div>
+                        </div>
+                    </div>
+                </section>
+                
+                <section id="multimedia">
+                    <div class="category-header">
+                        <div class="category-icon">I</div>
+                        <h2>Imagen y Multimedia</h2>
+                    </div>
+                    <p>HTML soporta varios recursos multimedia como imágenes, audio y video.</p>
+                    
+                    <div class="element-grid">
+                        <div class="element-card">
+                            <h4>&lt;img&gt;</h4>
+                            <p>Representa una imagen en el documento.</p>
+                            <div class="code">&lt;img src="imagen.jpg" alt="Descripción"&gt;</div>
+                        </div>
+                        
+                        <div class="element-card">
+                            <h4>&lt;audio&gt;</h4>
+                            <p>Se usa para insertar contenido de audio.</p>
+                            <div class="code">&lt;audio controls&gt;&lt;source src="audio.mp3"&gt;&lt;/audio&gt;</div>
+                        </div>
+                        
+                        <div class="element-card">
+                            <h4>&lt;video&gt;</h4>
+                            <p>Se utiliza para incrustar vídeos.</p>
+                            <div class="code">&lt;video controls&gt;&lt;source src="video.mp4"&gt;&lt;/video&gt;</div>
+                        </div>
+                        
+                        <div class="element-card">
+                            <h4>&lt;track&gt;</h4>
+                            <p>Permite especificar pistas de texto temporizadas.</p>
+                            <div class="code">&lt;track kind="subtitles" src="subtitles.vtt"&gt;</div>
+                        </div>
+                        
+                        <div class="element-card">
+                            <h4>&lt;map&gt;, &lt;area&gt;</h4>
+                            <p>Definen mapas de imagen con áreas clickeables.</p>
+                            <div class="code">&lt;map name="mapa"&gt;&lt;area shape="rect" coords="0,0,50,50" href="#1"&gt;&lt;/map&gt;</div>
+                        </div>
+                    </div>
+                </section>
+                
+                <section id="embed">
+                    <div class="category-header">
+                        <div class="category-icon">C</div>
+                        <h2>Contenido Incrustado</h2>
+                    </div>
+                    <p>HTML puede incluir una variedad de contenidos externos e incrustados.</p>
+                    
+                    <div class="element-grid">
+                        <div class="element-card">
+                            <h4>&lt;iframe&gt;</h4>
+                            <p>Representa un contexto de navegación anidado.</p>
+                            <div class="code">&lt;iframe src="https://ejemplo.com"&gt;&lt;/iframe&gt;</div>
+                        </div>
+                        
+                        <div class="element-card">
+                            <h4>&lt;embed&gt;</h4>
+                            <p>Representa un punto de integración para una aplicación externa.</p>
+                            <div class="code">&lt;embed src="animacion.swf"&gt;</div>
+                        </div>
+                        
+                        <div class="element-card">
+                            <h4>&lt;object&gt;</h4>
+                            <p>Representa un recurso externo.</p>
+                            <div class="code">&lt;object data="archivo.pdf"&gt;&lt;/object&gt;</div>
+                        </div>
+                        
+                        <div class="element-card">
+                            <h4>&lt;picture&gt;</h4>
+                            <p>Contenedor para múltiples elementos source para diferentes escenarios.</p>
+                            <div class="code">&lt;picture&gt;&lt;source media="(min-width:800px)" srcset="large.jpg"&gt;&lt;img src="small.jpg"&gt;&lt;/picture&gt;</div>
+                        </div>
+                        
+                        <div class="element-card">
+                            <h4>&lt;source&gt;</h4>
+                            <p>Especifica recursos de medios múltiples.</p>
+                            <div class="code">&lt;source srcset="image.webp" type="image/webp"&gt;</div>
+                        </div>
+                    </div>
+                </section>
+                
+                <section id="svg-math">
+                    <div class="category-header">
+                        <div class="category-icon">S</div>
+                        <h2>SVG y MathML</h2>
+                    </div>
+                    <p>Puede incrustar contenido SVG y MathML directamente en documentos HTML.</p>
+                    
+                    <div class="element-grid">
+                        <div class="element-card">
+                            <h4>&lt;svg&gt;</h4>
+                            <p>Contenedor que define un nuevo sistema de coordenadas y viewport para gráficos vectoriales.</p>
+                            <div class="code">&lt;svg width="100" height="100"&gt;&lt;circle cx="50" cy="50" r="40" fill="red"/&gt;&lt;/svg&gt;</div>
+                        </div>
+                        
+                        <div class="element-card">
+                            <h4>&lt;math&gt;</h4>
+                            <p>Elemento superior en MathML para representar notación matemática.</p>
+                            <div class="code">&lt;math xmlns="http://www.w3.org/1998/Math/MathML"&gt;&lt;mrow&gt;&lt;mi&gt;x&lt;/mi&gt;&lt;/mrow&gt;&lt;/math&gt;</div>
+                        </div>
+                    </div>
+                </section>
+                
+                <section id="scripting">
+                    <div class="category-header">
+                        <div class="category-icon">J</div>
+                        <h2>Scripting</h2>
+                    </div>
+                    <p>HTML soporta el uso de lenguajes de scripting para crear contenido dinámico.</p>
+                    
+                    <div class="element-grid">
+                        <div class="element-card">
+                            <h4>&lt;script&gt;</h4>
+                            <p>Se utiliza para incrustar código ejecutable o datos.</p>
+                            <div class="code">&lt;script&gt;console.log('Hola');&lt;/script&gt;</div>
+                        </div>
+                        
+                        <div class="element-card">
+                            <h4>&lt;canvas&gt;</h4>
+                            <p>Se utiliza para dibujar gráficos a través de scripting.</p>
+                            <div class="code">&lt;canvas id="miCanvas" width="200" height="100"&gt;&lt;/canvas&gt;</div>
+                        </div>
+                        
+                        <div class="element-card">
+                            <h4>&lt;noscript&gt;</h4>
+                            <p>Define contenido alternativo para usuarios sin soporte de scripts.</p>
+                            <div class="code">&lt;noscript&gt;Su navegador no soporta JavaScript&lt;/noscript&gt;</div>
+                        </div>
+                    </div>
+                </section>
+                
+                <section id="ediciones">
+                    <div class="category-header">
+                        <div class="category-icon">E</div>
+                        <h2>Ediciones Demarcadas</h2>
+                    </div>
+                    <p>Permiten proporcionar indicios de que partes del texto han sido alteradas.</p>
+                    
+                    <div class="element-grid">
+                        <div class="element-card">
+                            <h4>&lt;del&gt;</h4>
+                            <p>Representa texto que ha sido eliminado del documento.</p>
+                            <div class="code">&lt;del&gt;Texto eliminado&lt;/del&gt;</div>
+                        </div>
+                        
+                        <div class="element-card">
+                            <h4>&lt;ins&gt;</h4>
+                            <p>Representa texto que ha sido añadido al documento.</p>
+                            <div class="code">&lt;ins&gt;Texto añadido&lt;/ins&gt;</div>
+                        </div>
+                    </div>
+                </section>
+                
+                <section id="tablas">
+                    <div class="category-header">
+                        <div class="category-icon">T</div>
+                        <h2>Tablas</h2>
+                    </div>
+                    <p>Estos elementos son usados para crear y manejar datos tabulados.</p>
+                    
+                    <div class="element-grid">
+                        <div class="element-card">
+                            <h4>&lt;table&gt;</h4>
+                            <p>Representa datos en dos o más dimensiones.</p>
+                            <div class="code">&lt;table&gt;&lt;tr&gt;&lt;td&gt;Celda&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;</div>
+                        </div>
+                        
+                        <div class="element-card">
+                            <h4>&lt;caption&gt;</h4>
+                            <p>Representa el título de una tabla.</p>
+                            <div class="code">&lt;caption&gt;Título de tabla&lt;/caption&gt;</div>
+                        </div>
+                        
+                        <div class="element-card">
+                            <h4>&lt;thead&gt;, &lt;tbody&gt;, &lt;tfoot&gt;</h4>
+                            <p>Agrupan filas de la tabla en encabezado, cuerpo y pie.</p>
+                            <div class="code">&lt;thead&gt;&lt;tr&gt;&lt;th&gt;Encabezado&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;</div>
+                        </div>
+                        
+                        <div class="element-card">
+                            <h4>&lt;tr&gt;</h4>
+                            <p>Define una fila de celdas en una tabla.</p>
+                            <div class="code">&lt;tr&gt;&lt;td&gt;Celda&lt;/td&gt;&lt;/tr&gt;</div>
+                        </div>
+                        
+                        <div class="element-card">
+                            <h4>&lt;td&gt;, &lt;th&gt;</h4>
+                            <p>Definen celdas de datos y celdas de encabezado en una tabla.</p>
+                            <div class="code">&lt;th&gt;Encabezado&lt;/th&gt;&lt;td&gt;Dato&lt;/td&gt;</div>
+                        </div>
+                        
+                        <div class="element-card">
+                            <h4>&lt;colgroup&gt;, &lt;col&gt;</h4>
+                            <p>Definen grupos de columnas para formatear en tablas.</p>
+                            <div class="code">&lt;colgroup&gt;&lt;col span="2" style="background-color:red"&gt;&lt;/colgroup&gt;</div>
+                        </div>
+                    </div>
+                </section>
+                
+                <section id="formularios">
+                    <div class="category-header">
+                        <div class="category-icon">F</div>
+                        <h2>Formularios</h2>
+                    </div>
+                    <p>Permiten crear formularios que los usuarios pueden completar y enviar.</p>
+                    
+                    <div class="element-grid">
+                        <div class="element-card">
+                            <h4>&lt;form&gt;</h4>
+                            <p>Representa una sección con controles interactivos para enviar información.</p>
+                            <div class="code">&lt;form action="/enviar" method="post"&gt;&lt;/form&gt;</div>
+                        </div>
+                        
+                        <div class="element-card">
+                            <h4>&lt;input&gt;</h4>
+                            <p>Se usa para crear controles interactivos para formularios.</p>
+                            <div class="code">&lt;input type="text" name="nombre"&gt;</div>
+                        </div>
+                        
+                        <div class="element-card">
+                            <h4>&lt;textarea&gt;</h4>
+                            <p>Representa un control para edición multilínea de texto.</p>
+                            <div class="code">&lt;textarea name="comentario"&gt;&lt;/textarea&gt;</div>
+                        </div>
+                        
+                        <div class="element-card">
+                            <h4>&lt;button&gt;</h4>
+                            <p>Representa un botón cliqueable.</p>
+                            <div class="code">&lt;button type="submit"&gt;Enviar&lt;/button&gt;</div>
+                        </div>
+                        
+                        <div class="element-card">
+                            <h4>&lt;select&gt;, &lt;option&gt;, &lt;optgroup&gt;</h4>
+                            <p>Crean controles de selección con opciones.</p>
+                            <div class="code">&lt;select&gt;&lt;option value="1"&gt;Opción 1&lt;/option&gt;&lt;/select&gt;</div>
+                        </div>
+                        
+                        <div class="element-card">
+                            <h4>&lt;label&gt;</h4>
+                            <p>Representa una etiqueta para un elemento en una interfaz de usuario.</p>
+                            <div class="code">&lt;label for="nombre"&gt;Nombre:&lt;/label&gt;</div>
+                        </div>
+                        
+                        <div class="element-card">
+                            <h4>&lt;fieldset&gt;, &lt;legend&gt;</h4>
+                            <p>Agrupan controles y proporcionan un título para el grupo.</p>
+                            <div class="code">&lt;fieldset&gt;&lt;legend&gt;Grupo&lt;/legend&gt;&lt;/fieldset&gt;</div>
+                        </div>
+                        
+                        <div class="element-card">
+                            <h4>&lt;datalist&gt;</h4>
+                            <p>Contiene un conjunto de elementos option que representan valores disponibles.</p>
+                            <div class="code">&lt;datalist id="lista"&gt;&lt;option value="Opcion1"&gt;&lt;/datalist&gt;</div>
+                        </div>
+                        
+                        <div class="element-card">
+                            <h4>&lt;output&gt;</h4>
+                            <p>Representa el resultado de un cálculo.</p>
+                            <div class="code">&lt;output name="resultado"&gt;0&lt;/output&gt;</div>
+                        </div>
+                        
+                        <div class="element-card">
+                            <h4>&lt;progress&gt;, &lt;meter&gt;</h4>
+                            <p>Representan el progreso de una tarea y un valor escalar dentro de un rango.</p>
+                            <div class="code">&lt;progress value="70" max="100"&gt;70%&lt;/progress&gt;</div>
+                        </div>
+                    </div>
+                </section>
+                
+                <section id="interactivos">
+                    <div class="category-header">
+                        <div class="category-icon">I</div>
+                        <h2>Elementos Interactivos</h2>
+                    </div>
+                    <p>Ayudan a crear objetos de interfaz de usuario interactivos.</p>
+                    
+                    <div class="element-grid">
+                        <div class="element-card">
+                            <h4>&lt;details&gt;, &lt;summary&gt;</h4>
+                            <p>Crean un widget de revelación que muestra/oculta información.</p>
+                            <div class="code">&lt;details&gt;&lt;summary&gt;Más info&lt;/summary&gt;&lt;p&gt;Contenido&lt;/p&gt;&lt;/details&gt;</div>
+                        </div>
+                        
+                        <div class="element-card">
+                            <h4>&lt;dialog&gt;</h4>
+                            <p>Representa una caja de diálogo o ventana modal.</p>
+                            <div class="code">&lt;dialog open&gt;&lt;p&gt;Diálogo&lt;/p&gt;&lt;/dialog&gt;</div>
+                        </div>
+                    </div>
+                </section>
+                
+                <section id="web-components">
+                    <div class="category-header">
+                        <div class="category-icon">W</div>
+                        <h2>Componentes Web</h2>
+                    </div>
+                    <p>Permiten crear y personalizar elementos como si fueran HTML normal.</p>
+                    
+                    <div class="element-grid">
+                        <div class="element-card">
+                            <h4>&lt;template&gt;</h4>
+                            <p>Mecanismo para mantener contenido HTML que no se renderiza al cargar.</p>
+                            <div class="code">&lt;template id="miTemplate"&gt;&lt;div&gt;Contenido&lt;/div&gt;&lt;/template&gt;</div>
+                        </div>
+                        
+                        <div class="element-card">
+                            <h4>&lt;slot&gt;</h4>
+                            <p>Placeholder en un componente que puedes llenar con tu propio marcado.</p>
+                            <div class="code">&lt;slot name="miSlot"&gt;&lt;/slot&gt;</div>
+                        </div>
+                    </div>
+                </section>
+                
+                <section id="obsoletos">
+                    <div class="category-header">
+                        <div class="category-icon">O</div>
+                        <h2>Elementos Obsoletos y en Desuso</h2>
+                    </div>
+                    <p>Estos son elementos HTML viejos que están obsoletos y no deben usarse en nuevos proyectos.</p>
+                    
+                    <div class="element-grid">
+                        <div class="element-card">
+                            <h4>&lt;acronym&gt;</h4>
+                            <p>Permite indicar una secuencia de caracteres que componen un acrónimo (obsoleto).</p>
+                            <div class="code">&lt;acronym title="World Wide Web"&gt;WWW&lt;/acronym&gt;</div>
+                        </div>
+                        
+                        <div class="element-card">
+                            <h4>&lt;applet&gt;</h4>
+                            <p>Inserta un applet de Java (obsoleto).</p>
+                            <div class="code">&lt;applet code="game.class"&gt;&lt;/applet&gt;</div>
+                        </div>
+                        
+                        <div class="element-card">
+                            <h4>&lt;big&gt;</h4>
+                            <p>Hace el texto una talla más grande (obsoleto).</p>
+                            <div class="code">&lt;big&gt;Texto grande&lt;/big&gt;</div>
+                        </div>
+                        
+                        <div class="element-card">
+                            <h4>&lt;center&gt;</h4>
+                            <p>Centra el contenido horizontalmente (obsoleto).</p>
+                            <div class="code">&lt;center&gt;Texto centrado&lt;/center&gt;</div>
+                        </div>
+                        
+                        <div class="element-card">
+                            <h4>&lt;font&gt;</h4>
+                            <p>Define la fuente, color y tamaño del texto (obsoleto).</p>
+                            <div class="code">&lt;font face="Arial" color="red"&gt;Texto&lt;/font&gt;</div>
+                        </div>
+                        
+                        <div class="element-card">
+                            <h4>&lt;frame&gt;, &lt;frameset&gt;</h4>
+                            <p>Crean marcos en una página (obsoletos).</p>
+                            <div class="code">&lt;frameset cols="25%,75%"&gt;&lt;frame src="frame1.html"&gt;&lt;/frameset&gt;</div>
+                        </div>
+                        
+                        <div class="element-card">
+                            <h4>&lt;marquee&gt;</h4>
+                            <p>Crea texto en movimiento (obsoleto).</p>
+                            <div class="code">&lt;marquee&gt;Texto moviéndose&lt;/marquee&gt;</div>
+                        </div>
+                        
+                        <div class="element-card">
+                            <h4>&lt;strike&gt;</h4>
+                            <p>Coloca un tachado sobre el texto (obsoleto).</p>
+                            <div class="code">&lt;strike&gt;Texto tachado&lt;/strike&gt;</div>
+                        </div>
+                        
+                        <div class="element-card">
+                            <h4>&lt;tt&gt;</h4>
+                            <p>Muestra texto con fuente de máquina de escribir (obsoleto).</p>
+                            <div class="code">&lt;tt&gt;Texto teletype&lt;/tt&gt;</div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </div>
+        
+        <footer>
+            <p>Presentación Académica - Estructura Completa de HTML &copy; 2023</p>
+        </footer>
+    </div>
+
+    <script>
+        // Script para navegación suave al hacer clic en los enlaces
+        document.querySelectorAll('.sidebar a').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                const targetElement = document.querySelector(targetId);
+                
+                window.scrollTo({
+                    top: targetElement.offsetTop - 20,
+                    behavior: 'smooth'
+                });
+            });
+        });
+    </script>
+</body>
+</html>

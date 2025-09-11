@@ -1,0 +1,1228 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Referencia de Elementos HTML - Actualizado a Septiembre 2025</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f4f4;
+        }
+        header {
+            background-color: #333;
+            color: white;
+            text-align: center;
+            padding: 1em;
+        }
+        nav {
+            background-color: #444;
+            padding: 1em;
+        }
+        nav a {
+            color: white;
+            margin: 0 1em;
+            text-decoration: none;
+        }
+        nav a:hover {
+            text-decoration: underline;
+        }
+        main {
+            max-width: 1200px;
+            margin: 2em auto;
+            padding: 0 1em;
+        }
+        section {
+            background: white;
+            padding: 2em;
+            margin-bottom: 1em;
+            border-radius: 5px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        h2 {
+            color: #333;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1em 0;
+        }
+        th, td {
+            border: 1px solid #ddd;
+            padding: 0.5em;
+            text-align: left;
+        }
+        th {
+            background-color: #f2f2f2;
+        }
+        code {
+            background-color: #f4f4f4;
+            padding: 2px 4px;
+            border-radius: 3px;
+        }
+        pre {
+            background-color: #f4f4f4;
+            padding: 1em;
+            border-radius: 5px;
+            overflow-x: auto;
+        }
+        .example-output {
+            background-color: #fff;
+            border: 1px solid #ddd;
+            padding: 1em;
+            margin: 1em 0;
+            border-radius: 5px;
+        }
+        .marquee {
+            animation: marquee 5s linear infinite;
+            white-space: nowrap;
+            display: inline-block;
+            width: 100%;
+            overflow: hidden;
+        }
+        @keyframes marquee {
+            0% { transform: translateX(100%); }
+            100% { transform: translateX(-100%); }
+        }
+        footer {
+            background-color: #333;
+            color: white;
+            text-align: center;
+            padding: 1em;
+            position: relative;
+            bottom: 0;
+            width: 100%;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Referencia de Elementos HTML - Actualizado a Septiembre 2025</h1>
+    </header>
+    <nav>
+        <a href="#raiz">Raíz Principal</a>
+        <a href="#metadatos">Metadatos del Documento</a>
+        <a href="#seccionamiento-basico">Seccionamiento Básico</a>
+        <a href="#seccionamiento-contenido">Seccionamiento del Contenido</a>
+        <a href="#contenido-texto">Contenido del Texto</a>
+        <a href="#semantica-texto">Semántica del Texto en Línea</a>
+        <a href="#imagen-multimedia">Imagen y Multimedia</a>
+        <a href="#contenido-incrustado">Contenido Incrustado</a>
+        <a href="#svg-mathml">SVG and MathML</a>
+        <a href="#scripting">Scripting</a>
+        <a href="#ediciones-demarcadas">Ediciones Demarcadas</a>
+        <a href="#tablas">Tablas</a>
+        <a href="#formularios">Formularios</a>
+        <a href="#elementos-interactivos">Elementos Interactivos</a>
+        <a href="#componentes-web">Componentes Web</a>
+        <a href="#obsoletos">Elementos Obsoletos y en Desuso</a>
+    </nav>
+    <main>
+        <section id="raiz">
+            <h2>Raíz Principal</h2>
+            <p>El elemento raíz de un documento HTML es fundamental para su estructura.</p>
+            <table>
+                <tr>
+                    <th>Elemento</th>
+                    <th>Descripción</th>
+                </tr>
+                <tr>
+                    <td><code>&lt;html&gt;</code></td>
+                    <td>El elemento HTML <html> representa la raíz de un documento HTML. El resto de elementos descienden de este elemento.</td>
+                </tr>
+            </table>
+            <h3>Ejemplo Explicativo</h3>
+            <p>Este ejemplo muestra un documento HTML básico con el elemento raíz &lt;html&gt; que contiene &lt;head&gt; y &lt;body&gt;.</p>
+            <pre>
+&lt;!DOCTYPE html&gt;
+&lt;html lang="es"&gt;
+  &lt;head&gt;
+    &lt;title&gt;Documento Básico&lt;/title&gt;
+  &lt;/head&gt;
+  &lt;body&gt;
+    &lt;p&gt;Este es el contenido principal del documento.&lt;/p&gt;
+  &lt;/body&gt;
+&lt;/html&gt;
+            </pre>
+            <h3>Visualización</h3>
+            <div class="example-output">
+                <p>Este es el contenido principal del documento.</p>
+            </div>
+        </section>
+        <section id="metadatos">
+            <h2>Metadatos del Documento</h2>
+            <p>Los metadatos contienen información sobre la página, incluyendo estilos, scripts y datos para motores de búsqueda.</p>
+            <table>
+                <tr>
+                    <th>Elemento</th>
+                    <th>Descripción</th>
+                </tr>
+                <tr>
+                    <td><code>&lt;base&gt;</code></td>
+                    <td>Especifica la URL base para todas las URLs relativas en un documento.</td>
+                </tr>
+                <tr>
+                    <td><code>&lt;head&gt;</code></td>
+                    <td>Provee información general (metadatos) sobre el documento, como título y enlaces a scripts/estilos.</td>
+                </tr>
+                <tr>
+                    <td><code>&lt;link&gt;</code></td>
+                    <td>Especifica la relación entre el documento actual y un recurso externo, como hojas de estilos.</td>
+                </tr>
+                <tr>
+                    <td><code>&lt;meta&gt;</code></td>
+                    <td>Define metadatos como descripción, codificación o palabras clave.</td>
+                </tr>
+                <tr>
+                    <td><code>&lt;style&gt;</code></td>
+                    <td>Contiene reglas CSS para estilizar el documento.</td>
+                </tr>
+                <tr>
+                    <td><code>&lt;title&gt;</code></td>
+                    <td>Define el título del documento, mostrado en la pestaña del navegador.</td>
+                </tr>
+            </table>
+            <h3>Ejemplo Explicativo</h3>
+            <p>Ejemplo de metadatos con título, codificación y estilos internos.</p>
+            <pre>
+&lt;head&gt;
+  &lt;base href="https://ejemplo.com/"&gt;
+  &lt;title&gt;Título de la Página&lt;/title&gt;
+  &lt;meta name="description" content="Descripción de la página."&gt;
+  &lt;link rel="stylesheet" href="estilos.css"&gt;
+  &lt;style&gt;
+    body { background-color: #f0f0f0; }
+  &lt;/style&gt;
+&lt;/head&gt;
+            </pre>
+            <h3>Visualización</h3>
+            <div class="example-output" style="background-color: #f0f0f0;">
+                <p>(El título aparece en la pestaña del navegador, y el fondo es gris claro.)</p>
+            </div>
+        </section>
+        <section id="seccionamiento-basico">
+            <h2>Seccionamiento Básico</h2>
+            <p>El elemento básico para el contenido del documento.</p>
+            <table>
+                <tr>
+                    <th>Elemento</th>
+                    <th>Descripción</th>
+                </tr>
+                <tr>
+                    <td><code>&lt;body&gt;</code></td>
+                    <td>Representa el contenido visible de un documento HTML.</td>
+                </tr>
+            </table>
+            <h3>Ejemplo Explicativo</h3>
+            <p>El &lt;body&gt; contiene todo el contenido visible.</p>
+            <pre>
+&lt;body&gt;
+  &lt;p&gt;Contenido dentro del body.&lt;/p&gt;
+&lt;/body&gt;
+            </pre>
+            <h3>Visualización</h3>
+            <div class="example-output">
+                <p>Contenido dentro del body.</p>
+            </div>
+        </section>
+        <section id="seccionamiento-contenido">
+            <h2>Seccionamiento del Contenido</h2>
+            <p>Elementos para organizar contenido en partes lógicas.</p>
+            <table>
+                <tr>
+                    <th>Elemento</th>
+                    <th>Descripción</th>
+                </tr>
+                <tr>
+                    <td><code>&lt;address&gt;</code></td>
+                    <td>Provee información de contacto para un documento o artículo.</td>
+                </tr>
+                <tr>
+                    <td><code>&lt;article&gt;</code></td>
+                    <td>Representa contenido independiente, como un artículo o entrada de blog.</td>
+                </tr>
+                <tr>
+                    <td><code>&lt;aside&gt;</code></td>
+                    <td>Contenido indirectamente relacionado, como barras laterales.</td>
+                </tr>
+                <tr>
+                    <td><code>&lt;footer&gt;</code></td>
+                    <td>Pie de página con información como autor o derechos.</td>
+                </tr>
+                <tr>
+                    <td><code>&lt;header&gt;</code></td>
+                    <td>Contiene elementos introductorios o de navegación.</td>
+                </tr>
+                <tr>
+                    <td><code>&lt;h1&gt;-&lt;h6&gt;</code></td>
+                    <td>Encabezados de seis niveles, de mayor a menor importancia.</td>
+                </tr>
+                <tr>
+                    <td><code>&lt;main&gt;</code></td>
+                    <td>Contenido principal del documento, único y no repetitivo.</td>
+                </tr>
+                <tr>
+                    <td><code>&lt;nav&gt;</code></td>
+                    <td>Sección con enlaces de navegación, como menús.</td>
+                </tr>
+                <tr>
+                    <td><code>&lt;section&gt;</code></td>
+                    <td>Sección genérica de contenido, usualmente con un encabezado.</td>
+                </tr>
+            </table>
+            <h3>Ejemplo Explicativo</h3>
+            <p>Estructura típica de una página web usando elementos de seccionamiento.</p>
+            <pre>
+&lt;header&gt;
+  &lt;h1&gt;Cabecera Principal&lt;/h1&gt;
+  &lt;nav&gt;
+    &lt;a href="#"&gt;Enlace 1&lt;/a&gt;
+    &lt;a href="#"&gt;Enlace 2&lt;/a&gt;
+  &lt;/nav&gt;
+&lt;/header&gt;
+&lt;main&gt;
+  &lt;section&gt;
+    &lt;h2&gt;Sección 1&lt;/h2&gt;
+    &lt;article&gt;
+      &lt;h3&gt;Artículo&lt;/h3&gt;
+      &lt;p&gt;Contenido del artículo.&lt;/p&gt;
+    &lt;/article&gt;
+  &lt;/section&gt;
+  &lt;aside&gt;
+    &lt;h3&gt;Barra Lateral&lt;/h3&gt;
+    &lt;p&gt;Contenido relacionado.&lt;/p&gt;
+  &lt;/aside&gt;
+&lt;/main&gt;
+&lt;footer&gt;
+  &lt;address&gt;Contacto: info@ejemplo.com&lt;/address&gt;
+&lt;/footer&gt;
+            </pre>
+            <h3>Visualización</h3>
+            <div class="example-output">
+                <header>
+                    <h1>Cabecera Principal</h1>
+                    <nav>
+                        <a href="#">Enlace 1</a>
+                        <a href="#">Enlace 2</a>
+                    </nav>
+                </header>
+                <main>
+                    <section>
+                        <h2>Sección 1</h2>
+                        <article>
+                            <h3>Artículo</h3>
+                            <p>Contenido del artículo.</p>
+                        </article>
+                    </section>
+                    <aside>
+                        <h3>Barra Lateral</h3>
+                        <p>Contenido relacionado.</p>
+                    </aside>
+                </main>
+                <footer>
+                    <address>Contacto: info@ejemplo.com</address>
+                </footer>
+            </div>
+        </section>
+        <section id="contenido-texto">
+            <h2>Contenido del Texto</h2>
+            <p>Elementos para organizar bloques o secciones de contenido.</p>
+            <table>
+                <tr>
+                    <th>Elemento</th>
+                    <th>Descripción</th>
+                </tr>
+                <tr>
+                    <td><code>&lt;blockquote&gt;</code></td>
+                    <td>Representa una cita en bloque.</td>
+                </tr>
+                <tr>
+                    <td><code>&lt;dd&gt;</code></td>
+                    <td>Provee detalles o definición de un término en una lista descriptiva.</td>
+                </tr>
+                <tr>
+                    <td><code>&lt;div&gt;</code></td>
+                    <td>Contenedor genérico para agrupar contenido.</td>
+                </tr>
+                <tr>
+                    <td><code>&lt;dl&gt;</code></td>
+                    <td>Lista descriptiva de términos y definiciones.</td>
+                </tr>
+                <tr>
+                    <td><code>&lt;dt&gt;</code></td>
+                    <td>Especifica un término en una lista descriptiva.</td>
+                </tr>
+                <tr>
+                    <td><code>&lt;figcaption&gt;</code></td>
+                    <td>Leyenda para un elemento <figure>.</td>
+                </tr>
+                <tr>
+                    <td><code>&lt;figure&gt;</code></td>
+                    <td>Contenido independiente, como imágenes o diagramas.</td>
+                </tr>
+                <tr>
+                    <td><code>&lt;hr&gt;</code></td>
+                    <td>Separa contenido con una línea horizontal.</td>
+                </tr>
+                <tr>
+                    <td><code>&lt;li&gt;</code></td>
+                    <td>Elemento de lista en <ul> o <ol>.</td>
+                </tr>
+                <tr>
+                    <td><code>&lt;menu&gt;</code></td>
+                    <td>Contenedor para comandos de menú.</td>
+                </tr>
+                <tr>
+                    <td><code>&lt;ol&gt;</code></td>
+                    <td>Lista ordenada numerada.</td>
+                </tr>
+                <tr>
+                    <td><code>&lt;p&gt;</code></td>
+                    <td>Párrafo de texto.</td>
+                </tr>
+                <tr>
+                    <td><code>&lt;pre&gt;</code></td>
+                    <td>Texto preformateado, respeta espacios y saltos de línea.</td>
+                </tr>
+                <tr>
+                    <td><code>&lt;ul&gt;</code></td>
+                    <td>Lista desordenada con viñetas.</td>
+                </tr>
+            </table>
+            <h3>Ejemplo Explicativo</h3>
+            <p>Ejemplo con lista descriptiva, figura y cita.</p>
+            <pre>
+&lt;dl&gt;
+  &lt;dt&gt;Término&lt;/dt&gt;
+  &lt;dd&gt;Definición del término.&lt;/dd&gt;
+&lt;/dl&gt;
+&lt;figure&gt;
+  &lt;pre&gt;
+Código preformateado.
+  &lt;/pre&gt;
+  &lt;figcaption&gt;Leyenda de la figura.&lt;/figcaption&gt;
+&lt;/figure&gt;
+&lt;ol&gt;
+  &lt;li&gt;Primer elemento&lt;/li&gt;
+  &lt;li&gt;Segundo elemento&lt;/li&gt;
+&lt;/ol&gt;
+&lt;hr&gt;
+&lt;blockquote&gt;Cita en bloque.&lt;/blockquote&gt;
+            </pre>
+            <h3>Visualización</h3>
+            <div class="example-output">
+                <dl>
+                    <dt>Término</dt>
+                    <dd>Definición del término.</dd>
+                </dl>
+                <figure>
+                    <pre>
+Código preformateado.
+                    </pre>
+                    <figcaption>Leyenda de la figura.</figcaption>
+                </figure>
+                <ol>
+                    <li>Primer elemento</li>
+                    <li>Segundo elemento</li>
+                </ol>
+                <hr>
+                <blockquote>Cita en bloque.</blockquote>
+            </div>
+        </section>
+        <section id="semantica-texto">
+            <h2>Semántica del Texto en Línea</h2>
+            <p>Elementos para definir significado o estilo de texto en línea.</p>
+            <table>
+                <tr>
+                    <th>Elemento</th>
+                    <th>Descripción</th>
+                </tr>
+                <tr>
+                    <td><code>&lt;a&gt;</code></td>
+                    <td>Crea un enlace a otras páginas, archivos o ubicaciones.</td>
+                </tr>
+                <tr>
+                    <td><code>&lt;abbr&gt;</code></td>
+                    <td>Representa una abreviatura o acrónimo, con descripción en el atributo <code>title</code>.</td>
+                </tr>
+                <tr>
+                    <td><code>&lt;b&gt;</code></td>
+                    <td>Texto en negrita sin importancia semántica.</td>
+                </tr>
+                <tr>
+                    <td><code>&lt;bdi&gt;</code></td>
+                    <td>Aísla texto para formateo bidireccional.</td>
+                </tr>
+                <tr>
+                    <td><code>&lt;bdo&gt;</code></td>
+                    <td>Anula la direccionalidad del texto.</td>
+                </tr>
+                <tr>
+                    <td><code>&lt;br&gt;</code></td>
+                    <td>Produce un salto de línea.</td>
+                </tr>
+                <tr>
+                    <td><code>&lt;cite&gt;</code></td>
+                    <td>Referencia a una fuente o cita.</td>
+                </tr>
+                <tr>
+                    <td><code>&lt;code&gt;</code></td>
+                    <td>Fragmento de código fuente.</td>
+                </tr>
+                <tr>
+                    <td><code>&lt;data&gt;</code></td>
+                    <td>Vincula contenido con datos legibles por máquina.</td>
+                </tr>
+                <tr>
+                    <td><code>&lt;dfn&gt;</code></td>
+                    <td>Define un término.</td>
+                </tr>
+                <tr>
+                    <td><code>&lt;em&gt;</code></td>
+                    <td>Texto con énfasis, usualmente en cursiva.</td>
+                </tr>
+                <tr>
+                    <td><code>&lt;i&gt;</code></td>
+                    <td>Texto en cursiva sin importancia semántica.</td>
+                </tr>
+                <tr>
+                    <td><code>&lt;kbd&gt;</code></td>
+                    <td>Representa entrada de teclado.</td>
+                </tr>
+                <tr>
+                    <td><code>&lt;mark&gt;</code></td>
+                    <td>Texto resaltado por relevancia.</td>
+                </tr>
+                <tr>
+                    <td><code>&lt;q&gt;</code></td>
+                    <td>Cita corta en línea, usualmente entre comillas.</td>
+                </tr>
+                <tr>
+                    <td><code>&lt;rp&gt;</code></td>
+                    <td>Paréntesis alternativos para anotaciones Ruby.</td>
+                </tr>
+                <tr>
+                    <td><code>&lt;rt&gt;</code></td>
+                    <td>Texto de anotación Ruby, como pronunciación.</td>
+                </tr>
+                <tr>
+                    <td><code>&lt;ruby&gt;</code></td>
+                    <td>Anotaciones para tipografía de Asia oriental.</td>
+                </tr>
+                <tr>
+                    <td><code>&lt;s&gt;</code></td>
+                    <td>Texto tachado que ya no es relevante.</td>
+                </tr>
+                <tr>
+                    <td><code>&lt;samp&gt;</code></td>
+                    <td>Salida de un programa, en fuente monoespaciada.</td>
+                </tr>
+                <tr>
+                    <td><code>&lt;small&gt;</code></td>
+                    <td>Texto pequeño para comentarios laterales o legales.</td>
+                </tr>
+                <tr>
+                    <td><code>&lt;span&gt;</code></td>
+                    <td>Contenedor genérico para texto en línea.</td>
+                </tr>
+                <tr>
+                    <td><code>&lt;strong&gt;</code></td>
+                    <td>Texto con importancia, usualmente en negrita.</td>
+                </tr>
+                <tr>
+                    <td><code>&lt;sub&gt;</code></td>
+                    <td>Texto en subíndice.</td>
+                </tr>
+                <tr>
+                    <td><code>&lt;sup&gt;</code></td>
+                    <td>Texto en superíndice.</td>
+                </tr>
+                <tr>
+                    <td><code>&lt;time&gt;</code></td>
+                    <td>Representa un periodo de tiempo.</td>
+                </tr>
+                <tr>
+                    <td><code>&lt;u&gt;</code></td>
+                    <td>Texto subrayado sin importancia semántica.</td>
+                </tr>
+                <tr>
+                    <td><code>&lt;var&gt;</code></td>
+                    <td>Variable en un contexto matemático o de programación.</td>
+                </tr>
+                <tr>
+                    <td><code>&lt;wbr&gt;</code></td>
+                    <td>Indica una oportunidad de salto de línea opcional.</td>
+                </tr>
+            </table>
+            <h3>Ejemplo Explicativo</h3>
+            <p>Ejemplo con varios elementos de texto en línea.</p>
+            <pre>
+&lt;p&gt;
+  Esto es &lt;strong&gt;texto importante&lt;/strong&gt; con &lt;em&gt;énfasis&lt;/em&gt;. 
+  Una &lt;a href="https://ejemplo.com"&gt;enlace&lt;/a&gt;.
+  Código: &lt;code&gt;console.log('Hola')&lt;/code&gt;.
+  Abreviatura: &lt;abbr title="HyperText Markup Language"&gt;HTML&lt;/abbr&gt;.
+  Cita: &lt;q&gt;Cita corta&lt;/q&gt;.
+  Marca: &lt;mark&gt;Texto resaltado&lt;/mark&gt;.
+  Fecha: &lt;time datetime="2025-09-11"&gt;11 de septiembre de 2025&lt;/time&gt;.
+&lt;/p&gt;
+            </pre>
+            <h3>Visualización</h3>
+            <div class="example-output">
+                <p>
+                    Esto es <strong>texto importante</strong> con <em>énfasis</em>. 
+                    Una <a href="https://ejemplo.com">enlace</a>.
+                    Código: <code>console.log('Hola')</code>.
+                    Abreviatura: <abbr title="HyperText Markup Language">HTML</abbr>.
+                    Cita: <q>Cita corta</q>.
+                    Marca: <mark>Texto resaltado</mark>.
+                    Fecha: <time datetime="2025-09-11">11 de septiembre de 2025</time>.
+                </p>
+            </div>
+        </section>
+        <section id="imagen-multimedia">
+            <h2>Imagen y Multimedia</h2>
+            <p>HTML soporta recursos multimedia como imágenes, audio y video.</p>
+            <table>
+                <tr>
+                    <th>Elemento</th>
+                    <th>Descripción</th>
+                </tr>
+                <tr>
+                    <td><code>&lt;img&gt;</code></td>
+                    <td>Representa una imagen en el documento.</td>
+                </tr>
+                <tr>
+                    <td><code>&lt;audio&gt;</code></td>
+                    <td>Inserta contenido de audio.</td>
+                </tr>
+                <tr>
+                    <td><code>&lt;video&gt;</code></td>
+                    <td>Incrusta vídeos en el documento.</td>
+                </tr>
+                <tr>
+                    <td><code>&lt;map&gt;</code></td>
+                    <td>Define un mapa de imagen con áreas clicables.</td>
+                </tr>
+                <tr>
+                    <td><code>&lt;area&gt;</code></td>
+                    <td>Define una región clicable en un mapa de imagen.</td>
+                </tr>
+                <tr>
+                    <td><code>&lt;track&gt;</code></td>
+                    <td>Especifica pistas de texto para audio o video, como subtítulos.</td>
+                </tr>
+            </table>
+            <h3>Ejemplo Explicativo</h3>
+            <p>Ejemplo con imagen y placeholders para audio/video.</p>
+            <pre>
+&lt;img src="https://via.placeholder.com/300" alt="Imagen de ejemplo" usemap="#mapa"&gt;
+&lt;map name="mapa"&gt;
+  &lt;area shape="rect" coords="0,0,150,150" href="https://example.com" alt="Área clicable"&gt;
+&lt;/map&gt;
+&lt;audio controls&gt;
+  &lt;source src="example.mp3" type="audio/mpeg"&gt;
+  Tu navegador no soporta audio.
+&lt;/audio&gt;
+&lt;video controls width="300"&gt;
+  &lt;source src="example.mp4" type="video/mp4"&gt;
+  Tu navegador no soporta video.
+&lt;/video&gt;
+            </pre>
+            <h3>Visualización</h3>
+            <div class="example-output">
+                <img src="https://via.placeholder.com/300" alt="Imagen de ejemplo" usemap="#mapa">
+                <map name="mapa">
+                    <area shape="rect" coords="0,0,150,150" href="https://example.com" alt="Área clicable">
+                </map>
+                <p>(Audio y video requieren archivos reales; aquí se muestran placeholders.)</p>
+            </div>
+        </section>
+        <section id="contenido-incrustado">
+            <h2>Contenido Incrustado</h2>
+            <p>Elementos para incluir contenido externo o multimedia.</p>
+            <table>
+                <tr>
+                    <th>Elemento</th>
+                    <th>Descripción</th>
+                </tr>
+                <tr>
+                    <td><code>&lt;embed&gt;</code></td>
+                    <td>Integra aplicaciones externas o contenido interactivo.</td>
+                </tr>
+                <tr>
+                    <td><code>&lt;iframe&gt;</code></td>
+                    <td>Representa un contexto de navegación anidado.</td>
+                </tr>
+                <tr>
+                    <td><code>&lt;object&gt;</code></td>
+                    <td>Representa un recurso externo, como imágenes o plugins.</td>
+                </tr>
+                <tr>
+                    <td><code>&lt;picture&gt;</code></td>
+                    <td>Contenedor para múltiples fuentes de imagen.</td>
+                </tr>
+                <tr>
+                    <td><code>&lt;portal&gt;</code></td>
+                    <td>Habilita navegación fluida a otra página HTML.</td>
+                </tr>
+                <tr>
+                    <td><code>&lt;source&gt;</code></td>
+                    <td>Especifica recursos multimedia para <picture>, <audio> o <video>.</td>
+                </tr>
+            </table>
+            <h3>Ejemplo Explicativo</h3>
+            <p>Ejemplo con iframe y picture para imágenes responsivas.</p>
+            <pre>
+&lt;iframe src="https://www.example.com" width="300" height="200"&gt;&lt;/iframe&gt;
+&lt;picture&gt;
+  &lt;source srcset="https://via.placeholder.com/600" media="(min-width: 600px)"&gt;
+  &lt;img src="https://via.placeholder.com/300" alt="Imagen responsiva"&gt;
+&lt;/picture&gt;
+            </pre>
+            <h3>Visualización</h3>
+            <div class="example-output">
+                <iframe src="https://www.example.com" width="300" height="200"></iframe>
+                <picture>
+                    <source srcset="https://via.placeholder.com/600" media="(min-width: 600px)">
+                    <img src="https://via.placeholder.com/300" alt="Imagen responsiva">
+                </picture>
+            </div>
+        </section>
+        <section id="svg-mathml">
+            <h2>SVG and MathML</h2>
+            <p>Elementos para gráficos vectoriales y fórmulas matemáticas.</p>
+            <table>
+                <tr>
+                    <th>Elemento</th>
+                    <th>Descripción</th>
+                </tr>
+                <tr>
+                    <td><code>&lt;svg&gt;</code></td>
+                    <td>Contenedor para gráficos vectoriales escalables.</td>
+                </tr>
+                <tr>
+                    <td><code>&lt;math&gt;</code></td>
+                    <td>Contenedor para expresiones matemáticas en MathML.</td>
+                </tr>
+            </table>
+            <h3>Ejemplo Explicativo</h3>
+            <p>Ejemplo con un círculo SVG y una fórmula MathML.</p>
+            <pre>
+&lt;svg width="100" height="100"&gt;
+  &lt;circle cx="50" cy="50" r="40" fill="blue" /&gt;
+&lt;/svg&gt;
+&lt;math&gt;
+  &lt;mrow&gt;
+    &lt;mi&gt;x&lt;/mi&gt;
+    &lt;mo&gt;=&lt;/mo&gt;
+    &lt;mfrac&gt;
+      &lt;mrow&gt;
+        &lt;mo&gt;-&lt;/mo&gt;
+        &lt;mi&gt;b&lt;/mi&gt;
+        &lt;mo&gt;±&lt;/mo&gt;
+        &lt;msqrt&gt;
+          &lt;msup&gt;
+            &lt;mi&gt;b&lt;/mi&gt;
+            &lt;mn&gt;2&lt;/mn&gt;
+          &lt;/msup&gt;
+          &lt;mo&gt;-&lt;/mo&gt;
+          &lt;mn&gt;4&lt;/mn&gt;
+          &lt;mi&gt;a&lt;/mi&gt;
+          &lt;mi&gt;c&lt;/mi&gt;
+        &lt;/msqrt&gt;
+      &lt;/mrow&gt;
+      &lt;mrow&gt;
+        &lt;mn&gt;2&lt;/mn&gt;
+        &lt;mi&gt;a&lt;/mi&gt;
+      &lt;/mrow&gt;
+    &lt;/mfrac&gt;
+  &lt;/mrow&gt;
+&lt;/math&gt;
+            </pre>
+            <h3>Visualización</h3>
+            <div class="example-output">
+                <svg width="100" height="100">
+                    <circle cx="50" cy="50" r="40" fill="blue" />
+                </svg>
+                <math>
+                    <mrow>
+                        <mi>x</mi>
+                        <mo>=</mo>
+                        <mfrac>
+                            <mrow>
+                                <mo>-</mo>
+                                <mi>b</mi>
+                                <mo>±</mo>
+                                <msqrt>
+                                    <msup>
+                                        <mi>b</mi>
+                                        <mn>2</mn>
+                                    </msup>
+                                    <mo>-</mo>
+                                    <mn>4</mn>
+                                    <mi>a</mi>
+                                    <mi>c</mi>
+                                </msqrt>
+                            </mrow>
+                            <mrow>
+                                <mn>2</mn>
+                                <mi>a</mi>
+                            </mrow>
+                        </mfrac>
+                    </mrow>
+                </math>
+            </div>
+        </section>
+        <section id="scripting">
+            <h2>Scripting</h2>
+            <p>Elementos para crear contenido dinámico con lenguajes como JavaScript.</p>
+            <table>
+                <tr>
+                    <th>Elemento</th>
+                    <th>Descripción</th>
+                </tr>
+                <tr>
+                    <td><code>&lt;canvas&gt;</code></td>
+                    <td>Utilizado para dibujar gráficos vía JavaScript.</td>
+                </tr>
+                <tr>
+                    <td><code>&lt;noscript&gt;</code></td>
+                    <td>Muestra contenido si JavaScript está deshabilitado.</td>
+                </tr>
+                <tr>
+                    <td><code>&lt;script&gt;</code></td>
+                    <td>Incrusta código ejecutable, como JavaScript.</td>
+                </tr>
+            </table>
+            <h3>Ejemplo Explicativo</h3>
+            <p>Este ejemplo usa <code>&lt;script&gt;</code> para dibujar un rectángulo verde en un <code>&lt;canvas&gt;</code>, y <code>&lt;noscript&gt;</code> para fallback.</p>
+            <pre>
+&lt;canvas id="miCanvas" width="200" height="100"&gt;&lt;/canvas&gt;
+&lt;script&gt;
+  var canvas = document.getElementById('miCanvas');
+  var ctx = canvas.getContext('2d');
+  ctx.fillStyle = 'green';
+  ctx.fillRect(10, 10, 150, 80);
+&lt;/script&gt;
+&lt;noscript&gt;
+  &lt;p&gt;JavaScript está deshabilitado. No se puede mostrar el canvas.&lt;/p&gt;
+&lt;/noscript&gt;
+            </pre>
+            <h3>Visualización</h3>
+            <div class="example-output">
+                <canvas id="miCanvasEjemplo" width="200" height="100"></canvas>
+                <script>
+                    var canvasEjemplo = document.getElementById('miCanvasEjemplo');
+                    var ctxEjemplo = canvasEjemplo.getContext('2d');
+                    ctxEjemplo.fillStyle = 'green';
+                    ctxEjemplo.fillRect(10, 10, 150, 80);
+                </script>
+                <noscript>
+                    <p>JavaScript está deshabilitado. No se puede mostrar el canvas.</p>
+                </noscript>
+            </div>
+        </section>
+        <section id="ediciones-demarcadas">
+            <h2>Ediciones Demarcadas</h2>
+            <p>Elementos para indicar cambios en el texto.</p>
+            <table>
+                <tr>
+                    <th>Elemento</th>
+                    <th>Descripción</th>
+                </tr>
+                <tr>
+                    <td><code>&lt;del&gt;</code></td>
+                    <td>Texto eliminado.</td>
+                </tr>
+                <tr>
+                    <td><code>&lt;ins&gt;</code></td>
+                    <td>Texto insertado.</td>
+                </tr>
+            </table>
+            <h3>Ejemplo Explicativo</h3>
+            <p>Ejemplo de texto editado con eliminación e inserción.</p>
+            <pre>
+&lt;p&gt;
+  Texto &lt;del datetime="2025-09-11T12:00:00Z"&gt;eliminado&lt;/del&gt; &lt;ins datetime="2025-09-11T13:00:00Z"&gt;insertado&lt;/ins&gt;.
+&lt;/p&gt;
+            </pre>
+            <h3>Visualización</h3>
+            <div class="example-output">
+                <p>
+                    Texto <del datetime="2025-09-11T12:00:00Z">eliminado</del> <ins datetime="2025-09-11T13:00:00Z">insertado</ins>.
+                </p>
+            </div>
+        </section>
+        <section id="tablas">
+            <h2>Tablas</h2>
+            <p>Elementos para datos tabulados.</p>
+            <table>
+                <tr>
+                    <th>Elemento</th>
+                    <th>Descripción</th>
+                </tr>
+                <tr>
+                    <td><code>&lt;caption&gt;</code></td>
+                    <td>Título de la tabla.</td>
+                </tr>
+                <tr>
+                    <td><code>&lt;col&gt;</code></td>
+                    <td>Define propiedades de una columna.</td>
+                </tr>
+                <tr>
+                    <td><code>&lt;colgroup&gt;</code></td>
+                    <td>Agrupa columnas para aplicar estilos.</td>
+                </tr>
+                <tr>
+                    <td><code>&lt;table&gt;</code></td>
+                    <td>Representa datos en dos dimensiones.</td>
+                </tr>
+                <tr>
+                    <td><code>&lt;tbody&gt;</code></td>
+                    <td>Cuerpo de la tabla.</td>
+                </tr>
+                <tr>
+                    <td><code>&lt;td&gt;</code></td>
+                    <td>Celda de datos.</td>
+                </tr>
+                <tr>
+                    <td><code>&lt;tfoot&gt;</code></td>
+                    <td>Pie de tabla con resúmenes.</td>
+                </tr>
+                <tr>
+                    <td><code>&lt;th&gt;</code></td>
+                    <td>Celda de encabezado.</td>
+                </tr>
+                <tr>
+                    <td><code>&lt;thead&gt;</code></td>
+                    <td>Encabezado de la tabla.</td>
+                </tr>
+                <tr>
+                    <td><code>&lt;tr&gt;</code></td>
+                    <td>Fila de la tabla.</td>
+                </tr>
+            </table>
+            <h3>Ejemplo Explicativo</h3>
+            <p>Tabla con encabezado, cuerpo y pie.</p>
+            <pre>
+&lt;table&gt;
+  &lt;caption&gt;Título de la Tabla&lt;/caption&gt;
+  &lt;colgroup&gt;
+    &lt;col style="background-color: yellow;"&gt;
+  &lt;/colgroup&gt;
+  &lt;thead&gt;
+    &lt;tr&gt;
+      &lt;th&gt;Encabezado&lt;/th&gt;
+      &lt;th&gt;Encabezado 2&lt;/th&gt;
+    &lt;/tr&gt;
+  &lt;/thead&gt;
+  &lt;tbody&gt;
+    &lt;tr&gt;
+      &lt;td&gt;Dato&lt;/td&gt;
+      &lt;td&gt;Dato 2&lt;/td&gt;
+    &lt;/tr&gt;
+  &lt;/tbody&gt;
+  &lt;tfoot&gt;
+    &lt;tr&gt;
+      &lt;td&gt;Pie&lt;/td&gt;
+      &lt;td&gt;Pie 2&lt;/td&gt;
+    &lt;/tr&gt;
+  &lt;/tfoot&gt;
+&lt;/table&gt;
+            </pre>
+            <h3>Visualización</h3>
+            <div class="example-output">
+                <table>
+                    <caption>Título de la Tabla</caption>
+                    <colgroup>
+                        <col style="background-color: yellow;">
+                    </colgroup>
+                    <thead>
+                        <tr>
+                            <th>Encabezado</th>
+                            <th>Encabezado 2</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Dato</td>
+                            <td>Dato 2</td>
+                        </tr>
+                    </tbody>
+                    <tfoot>
+                        <tr>
+                            <td>Pie</td>
+                            <td>Pie 2</td>
+                        </tr>
+                    </tfoot>
+                </table>
+            </div>
+        </section>
+        <section id="formularios">
+            <h2>Formularios</h2>
+            <p>Elementos para crear formularios interactivos.</p>
+            <table>
+                <tr>
+                    <th>Elemento</th>
+                    <th>Descripción</th>
+                </tr>
+                <tr>
+                    <td><code>&lt;button&gt;</code></td>
+                    <td>Botón interactivo.</td>
+                </tr>
+                <tr>
+                    <td><code>&lt;datalist&gt;</code></td>
+                    <td>Conjunto de opciones para controles.</td>
+                </tr>
+                <tr>
+                    <td><code>&lt;fieldset&gt;</code></td>
+                    <td>Agrupa controles en un formulario.</td>
+                </tr>
+                <tr>
+                    <td><code>&lt;form&gt;</code></td>
+                    <td>Contenedor para controles de formulario.</td>
+                </tr>
+                <tr>
+                    <td><code>&lt;input&gt;</code></td>
+                    <td>Control interactivo para entrada de datos.</td>
+                </tr>
+                <tr>
+                    <td><code>&lt;label&gt;</code></td>
+                    <td>Etiqueta para un control de formulario.</td>
+                </tr>
+                <tr>
+                    <td><code>&lt;legend&gt;</code></td>
+                    <td>Título para un <fieldset>.</td>
+                </tr>
+                <tr>
+                    <td><code>&lt;meter&gt;</code></td>
+                    <td>Representa un valor escalar o fraccionario.</td>
+                </tr>
+                <tr>
+                    <td><code>&lt;optgroup&gt;</code></td>
+                    <td>Agrupa opciones en un <select>.</td>
+                </tr>
+                <tr>
+                    <td><code>&lt;option&gt;</code></td>
+                    <td>Opción en un <select> o <datalist>.</td>
+                </tr>
+                <tr>
+                    <td><code>&lt;output&gt;</code></td>
+                    <td>Muestra resultados de cálculos o acciones.</td>
+                </tr>
+                <tr>
+                    <td><code>&lt;progress&gt;</code></td>
+                    <td>Visualiza el progreso de una tarea.</td>
+                </tr>
+                <tr>
+                    <td><code>&lt;select&gt;</code></td>
+                    <td>Menú desplegable de opciones.</td>
+                </tr>
+                <tr>
+                    <td><code>&lt;textarea&gt;</code></td>
+                    <td>Control para entrada de texto multilínea.</td>
+                </tr>
+            </table>
+            <h3>Ejemplo Explicativo</h3>
+            <p>Formulario simple con varios controles.</p>
+            <pre>
+&lt;form&gt;
+  &lt;fieldset&gt;
+    &lt;legend&gt;Formulario Ejemplo&lt;/legend&gt;
+    &lt;label for="nombre"&gt;Nombre:&lt;/label&gt;
+    &lt;input type="text" id="nombre" name="nombre"&gt;
+    &lt;select name="opcion"&gt;
+      &lt;optgroup label="Grupo"&gt;
+        &lt;option&gt;Opción 1&lt;/option&gt;
+      &lt;/optgroup&gt;
+    &lt;/select&gt;
+    &lt;textarea name="mensaje"&gt;&lt;/textarea&gt;
+    &lt;button type="submit"&gt;Enviar&lt;/button&gt;
+  &lt;/fieldset&gt;
+&lt;/form&gt;
+            </pre>
+            <h3>Visualización</h3>
+            <div class="example-output">
+                <form>
+                    <fieldset>
+                        <legend>Formulario Ejemplo</legend>
+                        <label for="nombre">Nombre:</label>
+                        <input type="text" id="nombre" name="nombre">
+                        <select name="opcion">
+                            <optgroup label="Grupo">
+                                <option>Opción 1</option>
+                            </optgroup>
+                        </select>
+                        <textarea name="mensaje"></textarea>
+                        <button type="submit">Enviar</button>
+                    </fieldset>
+                </form>
+            </div>
+        </section>
+        <section id="elementos-interactivos">
+            <h2>Elementos Interactivos</h2>
+            <p>Elementos para interfaces interactivas.</p>
+            <table>
+                <tr>
+                    <th>Elemento</th>
+                    <th>Descripción</th>
+                </tr>
+                <tr>
+                    <td><code>&lt;details&gt;</code></td>
+                    <td>Widget de revelación para contenido adicional.</td>
+                </tr>
+                <tr>
+                    <td><code>&lt;dialog&gt;</code></td>
+                    <td>Caja de diálogo o ventana interactiva.</td>
+                </tr>
+                <tr>
+                    <td><code>&lt;summary&gt;</code></td>
+                    <td>Resumen o título para <details>.</td>
+                </tr>
+            </table>
+            <h3>Ejemplo Explicativo</h3>
+            <p>Ejemplo con acordeón y diálogo modal.</p>
+            <pre>
+&lt;details&gt;
+  &lt;summary&gt;Haz clic para expandir&lt;/summary&gt;
+  &lt;p&gt;Contenido oculto.&lt;/p&gt;
+&lt;/details&gt;
+&lt;button onclick="document.getElementById('miDialog').showModal();"&gt;Abrir Diálogo&lt;/button&gt;
+&lt;dialog id="miDialog"&gt;
+  &lt;p&gt;Contenido del diálogo.&lt;/p&gt;
+  &lt;button onclick="document.getElementById('miDialog').close();"&gt;Cerrar&lt;/button&gt;
+&lt;/dialog&gt;
+            </pre>
+            <h3>Visualización</h3>
+            <div class="example-output">
+                <details>
+                    <summary>Haz clic para expandir</summary>
+                    <p>Contenido oculto.</p>
+                </details>
+                <button onclick="document.getElementById('miDialog').showModal();">Abrir Diálogo</button>
+                <dialog id="miDialog">
+                    <p>Contenido del diálogo.</p>
+                    <button onclick="document.getElementById('miDialog').close();">Cerrar</button>
+                </dialog>
+            </div>
+        </section>
+        <section id="componentes-web">
+            <h2>Componentes Web</h2>
+            <p>Tecnología para crear elementos personalizados.</p>
+            <table>
+                <tr>
+                    <th>Elemento</th>
+                    <th>Descripción</th>
+                </tr>
+                <tr>
+                    <td><code>&lt;slot&gt;</code></td>
+                    <td>Placeholder en componentes web para contenido personalizado.</td>
+                </tr>
+                <tr>
+                    <td><code>&lt;template&gt;</code></td>
+                    <td>Contiene contenido HTML no renderizado hasta activación.</td>
+                </tr>
+            </table>
+            <h3>Ejemplo Explicativo</h3>
+            <p>Componente web simple usando <template> y <slot>.</p>
+            <pre>
+&lt;template id="miTemplate"&gt;
+  &lt;slot name="contenido"&gt;Contenido por defecto&lt;/slot&gt;
+&lt;/template&gt;
+&lt;script&gt;
+  class MiComponente extends HTMLElement {
+    constructor() {
+      super();
+      const template = document.getElementById('miTemplate').content.cloneNode(true);
+      this.attachShadow({mode: 'open'}).appendChild(template);
+    }
+  }
+  customElements.define('mi-componente', MiComponente);
+&lt;/script&gt;
+&lt;mi-componente&gt;
+  &lt;span slot="contenido"&gt;Contenido personalizado&lt;/span&gt;
+&lt;/mi-componente&gt;
+            </pre>
+            <h3>Visualización</h3>
+            <div class="example-output">
+                <template id="miTemplate">
+                    <slot name="contenido">Contenido por defecto</slot>
+                </template>
+                <script>
+                    class MiComponente extends HTMLElement {
+                        constructor() {
+                            super();
+                            const template = document.getElementById('miTemplate').content.cloneNode(true);
+                            this.attachShadow({mode: 'open'}).appendChild(template);
+                        }
+                    }
+                    customElements.define('mi-componente', MiComponente);
+                </script>
+                <mi-componente>
+                    <span slot="contenido">Contenido personalizado</span>
+                </mi-componente>
+            </div>
+        </section>
+        <section id="obsoletos">
+            <h2>Elementos Obsoletos y en Desuso</h2>
+            <p>Estos elementos están obsoletos y no deben usarse. Usa alternativas modernas.</p>
+            <table>
+                <tr>
+                    <th>Elemento</th>
+                    <th>Descripción</th>
+                    <th>Alternativa Moderna</th>
+                </tr>
+                <tr>
+                    <td><code>&lt;acronym&gt;</code></td>
+                    <td>Indica un acrónimo o abreviatura.</td>
+                    <td>Usa <code>&lt;abbr&gt;</code> con <code>title</code>.</td>
+                </tr>
+                <tr>
+                    <td><code>&lt;big&gt;</code></td>
+                    <td>Texto grande.</td>
+                    <td>Usa CSS <code>font-size: larger;</code></td>
+                </tr>
+                <tr>
+                    <td><code>&lt;center&gt;</code></td>
+                    <td>Centra contenido.</td>
+                    <td>Usa CSS <code>text-align: center;</code></td>
+                </tr>
+                <tr>
+                    <td><code>&lt;marquee&gt;</code></td>
+                    <td>Texto en movimiento.</td>
+                    <td>Usa CSS <code>@keyframes</code>.</td>
+                </tr>
+            </table>
+            <h3>Ejemplo Explicativo</h3>
+            <p>Ejemplo con elementos obsoletos y sus alternativas.</p>
+            <pre>
+&lt;!-- Obsoleto: Use CSS text-align: center; --&gt;
+&lt;center&gt;Texto centrado.&lt;/center&gt;
+&lt;!-- Alternativa moderna --&gt;
+&lt;div style="text-align: center;"&gt;Texto centrado moderno.&lt;/div&gt;
+&lt;!-- Obsoleto: Use CSS font-size --&gt;
+&lt;big&gt;Texto grande.&lt;/big&gt;
+&lt;!-- Alternativa moderna --&gt;
+&lt;span style="font-size: larger;"&gt;Texto grande moderno.&lt;/span&gt;
+&lt;!-- Obsoleto: Use CSS animation --&gt;
+&lt;marquee&gt;Texto en movimiento.&lt;/marquee&gt;
+&lt;!-- Alternativa moderna --&gt;
+&lt;div class="marquee"&gt;Texto en movimiento moderno.&lt;/div&gt;
+            </pre>
+            <h3>Visualización</h3>
+            <div class="example-output">
+                <div style="text-align: center;">Texto centrado moderno.</div>
+                <span style="font-size: larger;">Texto grande moderno.</span>
+                <div class="marquee">Texto en movimiento moderno.</div>
+            </div>
+        </section>
+    </main>
+    <footer>
+        <p>&copy; Septiembre 2025 Referencia HTML. Basado en estándares actuales.</p>
+    </footer>
+</body>
+</html>
